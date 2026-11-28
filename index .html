@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>我们在一起吧</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;user-select:none;}
+html,body{width:100%;height:100%;overflow:hidden;font-family:"KaiTi","楷体",SimHei,sans-serif;}
+
+.tk-window{
+    position:absolute;
+    width:220px;
+    height:50px;
+    background:#pink;
+    border:1px solid #888;
+    box-shadow:2px 2px 12px rgba(0,0,0,0.35);
+    overflow:hidden;
+    z-index:100;
+}
+.tk-titlebar{
+    height:22px;
+    background:#dddddd;
+    border-bottom:1px solid #888;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 6px;
+    cursor:move;
+    font-size:12px;
+}
+.tk-close{
+    width:16px;height:16px;
+    background:#e74c3c;
+    color:white;
+    border:none;
+    font-size:11px;
+    border-radius:2px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.tk-content{
+    height:calc(100% - 22px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:17px;
+    background:pink;
+}
+
+.fullscreen-wrap{
+    position:fixed;
+    inset:0;
+    width:100vw;
+    height:100vh;
+    background:#ffffff;
+    z-index:10;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.full-text{
+    width:100%;
+    text-align:center;
+    font-size:120px;
+    font-weight:bold;
+    color:pink;
+}
+</style>
+</head>
+<body>
+<div class="fullscreen-wrap">
+    <div class="full-text">我们在一起吧！</div>
+</div>
+
+<script>
+const textList = [
+"我爱你","我喜欢你","我们在一起吧","I love you","爱你哟",
+"满心皆是你","只想和你岁岁年年","往后余生都是你","你是我的满心欢喜","遇见你的幸运无可替代",
+"想陪你看遍人间烟火","我的目光永远偏向你","对你心动不止一次","春风十里不如你","岁岁年年朝朝暮暮",
+"你是藏在心底的温柔","想和你共度朝暮","全世界我最喜欢你","喜欢你没有道理","余生请多多指教",
+"你是我的人间理想","星河万里不如你","我对你一见钟情","愿与你共赴山海","心动只为你一人",
+"岁岁平安，岁岁有你","想把所有温柔给你","你就是我的偏爱","人海之中我认定你","慢慢相爱，慢慢相伴",
+"You are my whole world","往后的路我陪你走","朝思暮想全都是你","有幸相遇不负遇见","我的快乐源于有你",
+"愿时光善待你我","烟火人间有你足矣","风也温柔，你也温柔","心之所向皆是于你","与你共赏落日余晖",
+"万般美好皆不如你","朝暮与年岁共往","我想和你到白头","你是落日弥漫的橘","晚风念想皆是于你",
+"何其有幸能够遇你","山河辽阔人间烟火","你是我全部的期待","世间万般我只取你","一屋两人三餐四季",
+"风花雪月只想予你","漫漫余生请多指教","目光所至满眼是你","人海漂泊庆幸识你","甜甜蜜蜜岁岁年年",
+"此生不负相遇之缘","满心欢喜因你而起","思念漫过山山海海","愿做星光护你周全","世间温柔分你一半",
+"烟火寻常有你便甜","岁岁欢愉万事胜意","遇见你是命中注定","往后朝夕不离不弃","心有所属属于是你",
+"落日晚霞不如卿颜","清风明月不如是你","人海浮沉偏偏是你","朝暮思念念念不忘","此生欢喜为你一人",
+"我想要的未来有你","把我的余生交给你","万般星辰不及于你","风也思念云也惦记","我一直在原地等你",
+"人间风月皆不及你","幸得识卿桃花面","从此阡陌多暖春","相思入脑念念不休","温柔尽数赠予于你",
+"愿陪你看潮起潮落","共度人间朝朝暮暮","三生有幸遇见你啊","往后风雪我替你挡","世间纷扰有我护你",
+"甜甜的恋爱属于我们","心跳频率为你改变","一眼沦陷一往情深","往后四季与你相伴","花开花落岁岁相伴",
+"山河共证我们的爱","日月为鉴此情不渝","我的宇宙围绕着你","温柔梦境全部给你","人海茫茫认定是你",
+"想与你共度这一生","爱意藏在岁岁年年","时光缓缓爱亦漫漫","满心念念皆是卿你","落日归山海我归向你",
+"朝看日出暮看晚霞","四季流转我陪着你","爱意悄悄漫过心底","愿余生朝夕皆相伴","世间浪漫予你一人",
+"心尖之上安放是你","岁岁年年欢喜依旧","人海相逢何其有幸","我贪恋的人间是你","风月都好看我爱是你",
+"以爱之名共度余生","山河岁月共赴朝夕","人间朝暮叶落惊秋","有幸与你岁岁相守","我的欢喜全部是你",
+"往后余生风雪是你","平淡是你清贫是你","心底温柔目光是你","目光所至全部都是你","山野万里我奔向你",
+"爱意随风起风不息","思念跨越千山万水","漫漫人海刚好遇见你","你是人间最好的惊喜","烟火流年与你相守",
+"愿岁月温柔善待你","朝朝暮暮思念着你","岁岁年年不离不弃","我想一直陪伴着你","满心爱意只赠予你",
+"星星月亮都送给你","世间美好与你环环相扣","遇见你爱意汹涌翻涌","往后日子甜蜜无忧","和你一起慢慢变老",
+"烟火人间岁岁年年","朝暮轮回爱意不变","山河万里奔赴向你","此生欢喜全部为你","人海相遇何其的幸运",
+"风也温柔月也温柔","我的偏爱永远给你","愿朝暮岁岁常相见","万般风景不如你的笑","思念藏进朝朝暮暮里",
+"一厢情愿变成双向奔赴","往后余生皆是浪漫","人海之中偏偏看上你","温柔的晚风替我想你","漫天星光不如你的眉眼"
+];
+
+const popTotal = 150;   //弹窗数量150，原版py数量
+const delayMs = 180;    //拉长间隔，防止浏览器瞬间卡死
+
+function makeDraggable(titleBar,winDom){
+    let offsetX,offsetY;
+    titleBar.onmousedown=e=>{
+        offsetX = e.clientX - winDom.offsetLeft;
+        offsetY = e.clientY - winDom.offsetTop;
+        document.onmousemove=ev=>{
+            winDom.style.left = (ev.clientX - offsetX)+"px";
+            winDom.style.top = (ev.clientY - offsetY)+"px";
+        }
+        document.onmouseup=()=>{
+            document.onmousemove=null;
+        }
+    }
+}
+
+function createTkWindow(){
+    const win = document.createElement("div");
+    win.className="tk-window";
+    const maxX = window.innerWidth - 230;
+    const maxY = window.innerHeight - 80;
+    const randX = Math.floor(Math.random()*maxX);
+    const randY = Math.floor(Math.random()*maxY);
+    win.style.left = randX+"px";
+    win.style.top  = randY+"px";
+
+    const titleBar = document.createElement("div");
+    titleBar.className="tk-titlebar";
+    titleBar.innerHTML = `<span>我们在一起吧</span><button class="tk-close">×</button>`;
+
+    const content = document.createElement("div");
+    content.className="tk-content";
+    content.innerText = textList[Math.floor(Math.random()*textList.length)];
+
+    win.appendChild(titleBar);
+    win.appendChild(content);
+    document.body.appendChild(win);
+
+    win.querySelector('.tk-close').onclick = ()=> win.remove();
+    makeDraggable(titleBar,win);
+}
+
+for(let i=0;i < popTotal;i++){
+    setTimeout(()=>{
+        createTkWindow();
+    }, i * delayMs);
+}
+</script>
+</body>
+</html>
